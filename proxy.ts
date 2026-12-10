@@ -112,6 +112,6 @@ export const config = {
   matcher: [
     // catch all requests except for the ones that match the following patterns
     // Exclude API routes, static files, image optimizations, and .png files
-    "/((?!api|_next/static|favicon.ico|_next/image|.*\\.png$).*)",
+    "/((?!api|_next/static|favicon.ico|_next/image|.*\\.(?:png|jpg|jpeg|webp|svg|gif|ico)$).*)",
   ],
 };

@@ -5,9 +5,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getTechnician } from "../_actions/getTechnician";
 import Image from "next/image";
+import TechnicianAvailability from "./TechnicianAvailability";
 
 const TechnicianDetails = async ({ id }: { id: string }) => {
-  const result = await getTechnician(id);
+  const { result } = await getTechnician(id);
+  const { availability } = await getTechnician(id);
 
   const technician = result.data;
 
@@ -57,8 +59,12 @@ const TechnicianDetails = async ({ id }: { id: string }) => {
             <p className="text-xl font-semibold">{technician.pricing}</p>
           </div>
 
+          <div>
+            <TechnicianAvailability availability={availability} />
+          </div>
+
           {/* mt-auto pushes the button to the bottom, as in your sketch */}
-          <Button size="lg" className="mt-auto self-start">
+          <Button size="lg" className="mt-auto self-start w-full">
             Book now
           </Button>
         </div>

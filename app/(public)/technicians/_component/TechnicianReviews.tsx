@@ -4,7 +4,7 @@ import ReviewCard from "./ReviewsCard";
 import { Review } from "@/lib/type";
 
 export const TechnicianReviews = async ({ id }: { id: string }) => {
-  const result = await getTechnician(id);
+  const {result} = await getTechnician(id);
 
   const reviews: Review[] = result.data.services.flatMap(
     (service: { reviews: [Review] }) => service.reviews,
