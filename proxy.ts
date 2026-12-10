@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
   const cookiesStore = await cookies();
 
   const AUTH_ROUTES = ["/login", "/register"];
-  const PUBLIC_ROUTES = ["/", "/service", "/technicianProfile"];
+  const PUBLIC_ROUTES = ["/", "/service", "/technicians"];
   const pathname = request.nextUrl.pathname;
   let accessToken = request.cookies.get("accessToken")?.value;
   const refreshToken = request.cookies.get("refreshToken")?.value;

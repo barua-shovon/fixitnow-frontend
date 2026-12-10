@@ -41,7 +41,7 @@ export const LoginAction = async (
 
     const decodedToken = jwt.decode(result.data.accessToken) as JwtPayload;
 
-    .log(decodedToken, "token");
+ 
     if (decodedToken?.role === "CUSTOMER") {
       redirect("/dashboard/customer", "replace");
     } else if (decodedToken?.role === "TECHNICIAN") {

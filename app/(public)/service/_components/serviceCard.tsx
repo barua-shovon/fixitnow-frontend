@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Service } from "@/lib/type";
 import Image from "next/image";
+import Link from "next/link";
 // import Heart from '@/assets/svg/heart'
 
 type IService = {
@@ -17,8 +18,7 @@ type IService = {
 };
 
 const ServiceCard = ({ service }: IService) => {
-  // console.log(service.service.image);
-  return (
+   return (
     <div className="rounded-xl  overflow-hidden shadow-lg">
       <div className="relative flex h-60 items-center justify-center">
         <Image
@@ -52,7 +52,9 @@ const ServiceCard = ({ service }: IService) => {
             <span className="text-sm font-medium uppercase">Price</span>
             <span className="text-xl font-semibold">{service.price} ৳</span>
           </div>
-          <Button size="lg">Book</Button>
+          <Link href={`/technicians/${service.technicianId}`}>
+            <Button size="lg">View</Button>
+          </Link>
         </CardFooter>
       </Card>
     </div>

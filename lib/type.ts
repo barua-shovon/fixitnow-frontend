@@ -79,3 +79,23 @@ export type Service = {
   category: Category;
   technician: Technician;
 };
+
+
+
+export type ReviewCardProps = {
+  name: string;
+  rating: number;
+  comment: string;
+  image?: string | null;
+  subtitle?: string; // e.g. "Verified customer"
+  date?: string; // e.g. review.createdAt
+};
+
+export type Review = {
+  id: string;
+  rating: number;
+  comment: string;
+  bookingId: string;
+  serviceId: string;
+  userId: string;
+};
