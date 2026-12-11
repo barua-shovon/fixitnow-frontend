@@ -27,8 +27,7 @@ export const getServices = async ({
     }
   }
 
-  console.log(params.toString(), "params");
-
+ 
   const res = await fetch(
     `${process.env.BACKEND_API_URL}/api/services?${params.toString()}`,
   );

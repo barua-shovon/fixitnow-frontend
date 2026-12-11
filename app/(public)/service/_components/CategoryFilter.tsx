@@ -14,7 +14,7 @@ const CategoryFilter = () => {
   const router = useRouter();
   const pathname = usePathname();
   const categoryList = ["Electrical", "mobile fixing", "Cleaning", "Plumbing"];
-  console.log(searchParams.get("category"), "search");
+  
 
   const updateParams = (changes: Record<string, string | null>) => {
     const params = new URLSearchParams(searchParams.toString());

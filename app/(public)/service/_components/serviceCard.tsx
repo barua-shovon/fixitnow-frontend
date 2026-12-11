@@ -52,7 +52,7 @@ const ServiceCard = ({ service }: IService) => {
             <span className="text-sm font-medium uppercase">Price</span>
             <span className="text-xl font-semibold">{service.price} ৳</span>
           </div>
-          <Link href={`/technicians/${service.technicianId}`}>
+          <Link href={`/technicians/${service.technicianId}?serviceId=${service.id}`}>
             <Button size="lg">View</Button>
           </Link>
         </CardFooter>

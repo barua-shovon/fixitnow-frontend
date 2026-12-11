@@ -26,7 +26,7 @@ export function ServiceFilters() {
         params.delete(key);
       }
     });
-    console.log(params, "pa");
+     
 
     router.push(`${pathname}?${params.toString()}`);
   };

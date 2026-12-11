@@ -7,9 +7,8 @@ import { getTechnician } from "../_actions/getTechnician";
 import Image from "next/image";
 import TechnicianAvailability from "./TechnicianAvailability";
 
-const TechnicianDetails = async ({ id }: { id: string }) => {
-  const { result } = await getTechnician(id);
-  const { availability } = await getTechnician(id);
+const TechnicianDetails = async ({ id , serviceId}: { id: string , serviceId: string }) => {
+  const { result, availability } = await getTechnician(id);
 
   const technician = result.data;
 
@@ -19,7 +18,7 @@ const TechnicianDetails = async ({ id }: { id: string }) => {
         {/* Left: image */}
         <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted md:w-64 md:shrink-0">
           <Image
-            src={technician.image}
+            src={technician.image || "/images/placeholder.jpg"}
             alt="card image"
             fill
             className="object-cover"
@@ -59,14 +58,12 @@ const TechnicianDetails = async ({ id }: { id: string }) => {
             <p className="text-xl font-semibold">{technician.pricing}</p>
           </div>
 
-          <div>
-            <TechnicianAvailability availability={availability} />
-          </div>
+          <TechnicianAvailability serviceId={serviceId} availability={availability} />
 
-          {/* mt-auto pushes the button to the bottom, as in your sketch */}
+          {/* mt-auto pushes the button to the bottom, as in your sketch
           <Button size="lg" className="mt-auto self-start w-full">
             Book now
-          </Button>
+          </Button> */}
         </div>
       </CardContent>
     </Card>
