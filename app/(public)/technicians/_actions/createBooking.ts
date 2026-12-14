@@ -25,7 +25,23 @@ export const createBooking = async (
   });
 
   const result = await res.json();
-  // console.log(result, "result");
 
-  return result;
+  // console.log(result?.data?.id, "bookingid");
+
+  // const resultStatus = await fetch(
+  //   `${process.env.BACKEND_API_URL}/api/bookings/${result?.data?.id}`,
+  //   {
+  //     headers: {
+  //       cookie: `accessToken=${accessToken}`,
+  //     },
+  //   },
+  // );
+
+  // const BookingStatus = await resultStatus.json();
+
+  // const status = BookingStatus.data?.status
+  // console.log(status, "bookingStatus");
+
+
+  return { result};
 };

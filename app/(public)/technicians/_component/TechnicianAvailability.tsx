@@ -5,6 +5,7 @@ import { createBooking } from "../_actions/createBooking";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { redirect } from "next/navigation";
 
 type Availability = {
   id: string;
@@ -28,7 +29,7 @@ const TechnicianAvailability = ({
       return;
     }
 
-    const result = await createBooking(
+    const { result } = await createBooking(
       selectedId as string,
       serviceId as string,
       description,
@@ -36,6 +37,7 @@ const TechnicianAvailability = ({
 
     if (result && result.success) {
       toast.success("Booking requested successfully");
+      redirect("/dashboard/customer");
     } else if (!result || !result.success) {
       toast.error(result.message || "request failed");
     }
@@ -75,7 +77,7 @@ const TechnicianAvailability = ({
         size="lg"
         className="mt-auto self-start w-full"
       >
-        Book now
+        {status ? status : "Book Now"}
       </Button>
     </div>
   );

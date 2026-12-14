@@ -45,8 +45,6 @@ export type createProfileState = {
   };
 };
 
-
-
 export type Category = {
   id: string;
   name: string;
@@ -80,8 +78,6 @@ export type Service = {
   technician: Technician;
 };
 
-
-
 export type ReviewCardProps = {
   name: string;
   rating: number;
@@ -98,4 +94,38 @@ export type Review = {
   bookingId: string;
   serviceId: string;
   userId: string;
+};
+
+export type BookingStatus =
+  | "REQUESTED"
+  | "ACCEPTED"
+  | "DECLINED"
+  | "PAID"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "CANCELLED";
+
+export type Slot = {
+  id: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  isBooked: boolean;
+  createdAt: string;
+  updatedAt: string;
+  technicianId: string;
+};
+
+export type Booking = {
+  id: string;
+  description: string;
+  status: BookingStatus;
+  createdAt: string;
+  updatedAt: string;
+  userId: string;
+  serviceId: string;
+  technicianId: string;
+  slotId: string;
+  slot: Slot;
+  service: Omit<Service, "category" | "technician">;
 };
