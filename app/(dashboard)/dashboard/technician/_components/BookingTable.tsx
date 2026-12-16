@@ -7,10 +7,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Booking, BookingStatus, TechnicianBooking } from "@/lib/type";
+import { BookingStatus, TechnicianBooking } from "@/lib/type";
 import { Badge } from "@/components/ui/badge";
 import { getTechnicianBookings } from "../_actions/getTechnicianBooking";
 import { Button } from "@/components/ui/button";
+import { StatusButton } from "./StatusButton";
 
 type StatusAction = {
   status: BookingStatus;
@@ -67,7 +68,6 @@ export async function BookingTable() {
 
   return (
     <Table>
-      <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead className="w-[100px]">Customer</TableHead>
@@ -92,13 +92,13 @@ export async function BookingTable() {
             </TableCell>
             <TableCell className="space-x-2">
               {(technicianActions[booking.status] ?? []).map((action) => (
-                <Button
+                <StatusButton
+                  bookingId={booking.id}
+                  status={action.status}
                   key={action.status}
-                  variant={action.variant}
-                  className=""
-                >
-                  {action.label}
-                </Button>
+                  vari={action.variant}
+                  label={action.label}
+                ></StatusButton>
               ))}
             </TableCell>
           </TableRow>
