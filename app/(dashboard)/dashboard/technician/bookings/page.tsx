@@ -1,10 +1,10 @@
 import React from "react";
-import { TableDemo } from "../_components/TechnicianTable";
+import { BookingTable } from "../_components/BookingTable";
 
 const bookingPage = () => {
   return (
     <div>
-      <TableDemo></TableDemo>
+       <BookingTable/>
     </div>
   );
 };

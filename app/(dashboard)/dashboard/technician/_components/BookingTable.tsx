@@ -3,18 +3,25 @@ import {
   TableBody,
   TableCaption,
   TableCell,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Booking } from "@/lib/type";
+import { Booking, BookingStatus, TechnicianBooking } from "@/lib/type";
 import { Badge } from "@/components/ui/badge";
-import { getBookings } from "../../customer/_actions/getBookings";
-import { PayButton } from "../../customer/_components/PayButton";
+import { getTechnicianBookings } from "../_actions/getTechnicianBooking";
+import { Button } from "@/components/ui/button";
 
-export async function TableDemo() {
-  const Bookings = await getBookings();
+type StatusAction = {
+  status: BookingStatus;
+  label: string;
+  variant?: "default" | "destructive" | "outline" | "secondary";
+};
+
+export async function BookingTable() {
+  // const Bookings = await getBookings();
+  const bookings = await getTechnicianBookings();
+  console.log(bookings);
 
   const statusMap = {
     REQUESTED: {
@@ -47,39 +54,52 @@ export async function TableDemo() {
     },
   };
 
-  // const payment = await payNow(Bookings.)
+  const technicianActions: Partial<Record<BookingStatus, StatusAction[]>> = {
+    REQUESTED: [
+      { status: "ACCEPTED", label: "Accept", variant: "outline" },
+      { status: "DECLINED", label: "Decline", variant: "destructive" },
+    ],
+    PAID: [{ status: "IN_PROGRESS", label: "Start job", variant: "outline" }],
+    IN_PROGRESS: [
+      { status: "COMPLETED", label: "Mark completed", variant: "default" },
+    ],
+  };
 
   return (
     <Table>
       <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
+          <TableHead className="w-[100px]">Customer</TableHead>
           <TableHead className="w-[100px]">Service</TableHead>
           <TableHead>Date & time</TableHead>
-          <TableHead>Price</TableHead>
           <TableHead className="">Status</TableHead>
           <TableHead className="">Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {Bookings?.map((booking: Booking) => (
+        {bookings?.map((booking: TechnicianBooking) => (
           <TableRow key={booking.id}>
-            <TableCell>{booking.slot.startTime}</TableCell>
+            <TableCell>{booking.user.name}</TableCell>
             <TableCell className="font-medium">
               {booking.service.title}
             </TableCell>
             <TableCell>{booking.slot.startTime}</TableCell>
-            <TableCell>{booking.service.price}</TableCell>
-
             <TableCell>
-              <Badge className={`text ${statusMap[booking.status].className}`}>
+              <Badge className={` ${statusMap[booking.status].className}`}>
                 {statusMap[booking.status].label}
               </Badge>
             </TableCell>
-            <TableCell>
-              {booking.status == "ACCEPTED" && (
-                <PayButton bookingId={booking.id} />
-              )}
+            <TableCell className="space-x-2">
+              {(technicianActions[booking.status] ?? []).map((action) => (
+                <Button
+                  key={action.status}
+                  variant={action.variant}
+                  className=""
+                >
+                  {action.label}
+                </Button>
+              ))}
             </TableCell>
           </TableRow>
         ))}

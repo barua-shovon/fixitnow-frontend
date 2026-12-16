@@ -129,3 +129,10 @@ export type Booking = {
   slot: Slot;
   service: Omit<Service, "category" | "technician">;
 };
+
+export type TechnicianBooking = Booking & {
+  user: {
+    name: string;
+    email: string;
+  };
+};
