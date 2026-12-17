@@ -2,15 +2,15 @@
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { createBooking } from "../_actions/createBooking";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 type Availability = {
   id: string;
   startTime: string;
   endTime: string;
+  isBooked: boolean;
 };
 
 const TechnicianAvailability = ({
@@ -20,8 +20,10 @@ const TechnicianAvailability = ({
   availability: Availability[];
   serviceId: string;
 }) => {
+  const router = useRouter();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [description, setDescription] = useState("");
+  const freeSlots = availability.filter((s) => !s.isBooked);
 
   const handleBooking = async () => {
     if (!selectedId) {
@@ -29,16 +31,12 @@ const TechnicianAvailability = ({
       return;
     }
 
-    const { result } = await createBooking(
-      selectedId as string,
-      serviceId as string,
-      description,
-    );
+    const { result } = await createBooking(selectedId, serviceId, description);
 
     if (result && result.success) {
       toast.success("Booking requested successfully");
-      redirect("/dashboard/customer");
-    } else if (!result || !result.success) {
+      router.push("/dashboard/customer");
+    } else {
       toast.error(result.message || "request failed");
     }
   };
@@ -49,19 +47,25 @@ const TechnicianAvailability = ({
         <h3 className="font-semibold">Available time slots</h3>
 
         <div className="flex flex-wrap gap-2">
-          {availability.map((slot) => {
-            const isSelected = slot.id === selectedId;
-            return (
-              <Button
-                type="button"
-                variant={isSelected ? "default" : "outline"}
-                onClick={() => setSelectedId(isSelected ? null : slot.id)}
-                key={slot.id}
-              >
-                {slot.startTime} - {slot.endTime}
-              </Button>
-            );
-          })}
+          {!freeSlots.length ? (
+            <p className="text-sm text-muted-foreground border border-green-200  p-3 w-full">
+              No free slots right now
+            </p>
+          ) : (
+            freeSlots.map((slot) => {
+              const isSelected = slot.id === selectedId;
+              return (
+                <Button
+                  type="button"
+                  variant={isSelected ? "default" : "outline"}
+                  onClick={() => setSelectedId(isSelected ? null : slot.id)}
+                  key={slot.id}
+                >
+                  {slot.startTime} - {slot.endTime}
+                </Button>
+              );
+            })
+          )}
         </div>
       </div>
 
@@ -77,7 +81,7 @@ const TechnicianAvailability = ({
         size="lg"
         className="mt-auto self-start w-full"
       >
-        {status ? status : "Book Now"}
+        Book Now
       </Button>
     </div>
   );

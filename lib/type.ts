@@ -136,3 +136,30 @@ export type TechnicianBooking = Booking & {
     email: string;
   };
 };
+
+export type TechnicianAvailability = {
+  id: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  isBooked: boolean;
+  createdAt: string;
+  updatedAt: string;
+  technicianId: string;
+};
+
+export type availability = {
+  success: boolean;
+  statusCode: number;
+  message: string;
+  data: {
+    id: string;
+    date: string;
+    startTime: string;
+    endTime: string;
+    isBooked: boolean;
+    createdAt: string;
+    updatedAt: string;
+    technicianId: string;
+  };
+};

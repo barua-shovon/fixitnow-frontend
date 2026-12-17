@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   CalendarCheck,
+  Clock,
   LayoutDashboard,
   Tags,
   UserRound,
@@ -24,6 +25,9 @@ const navByRole: Record<string, NavItem[]> = {
       href: "/dashboard/technician/profile",
       icon: UserRound,
     },
+    {
+      label: "Availability",  href: "/dashboard/technician/availability" , icon: Clock
+    }
   ],
   admin: [
     { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
