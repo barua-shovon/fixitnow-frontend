@@ -39,6 +39,8 @@ export function AddSlotForm() {
     if (!state) return;
     if (state.success) {
       toast.success("slot created");
+    } else {
+      toast.error(state.message ?? "slot didn't created");
     }
   }, [state]);
 
@@ -95,7 +97,7 @@ export function AddSlotForm() {
           {/* Submit */}
           <Button type="submit" className="w-full">
             <Plus className="size-4" />
-            Add slot
+            {pending ? "Adding" : "Add slot"}
           </Button>
         </form>
 

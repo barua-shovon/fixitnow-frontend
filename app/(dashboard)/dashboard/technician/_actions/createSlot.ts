@@ -13,8 +13,6 @@ export const createdSlot = async (
     endTime: formData.get("endTime"),
   };
 
-  console.log(formData, "hel");
-
   const cookiesStore = await cookies();
   const accessToken = cookiesStore.get("accessToken")?.value;
   const res = await fetch(
@@ -30,6 +28,8 @@ export const createdSlot = async (
   );
 
   const result = await res.json();
-  revalidatePath("/dashboard/technician/availability");
+  if (result.success) {
+    revalidatePath("/dashboard/technician/availability");
+  }
   return result;
 };
