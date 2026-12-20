@@ -163,3 +163,14 @@ export type availability = {
     technicianId: string;
   };
 };
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  activeStatus: "ACTIVE" | "BLOCKED";
+  role: "CUSTOMER" | "TECHNICIAN" | "ADMIN";
+  createdAt: string;
+  updatedAt: string;
+};
+ 

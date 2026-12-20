@@ -31,5 +31,6 @@ export const createdSlot = async (
   if (result.success) {
     revalidatePath("/dashboard/technician/availability");
   }
+
   return result;
 };
