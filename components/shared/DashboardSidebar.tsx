@@ -19,26 +19,23 @@ const navByRole: Record<string, NavItem[]> = {
     { label: "My Bookings", href: "/dashboard/customer", icon: CalendarCheck },
   ],
   technician: [
-    { label: "Bookings", href: "/dashboard/technician/bookings", icon: CalendarCheck },
+    {
+      label: "Bookings",
+      href: "/dashboard/technician/bookings",
+      icon: CalendarCheck,
+    },
     {
       label: "Profile",
       href: "/dashboard/technician/profile",
       icon: UserRound,
     },
     {
-      label: "Availability",  href: "/dashboard/technician/availability" , icon: Clock
-    }
-  ],
-  admin: [
-    { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
-    { label: "Users", href: "/dashboard/admin/users", icon: Users },
-    {
-      label: "Bookings",
-      href: "/dashboard/admin/bookings",
-      icon: CalendarCheck,
+      label: "Availability",
+      href: "/dashboard/technician/availability",
+      icon: Clock,
     },
-    { label: "Categories", href: "/dashboard/admin/categories", icon: Tags },
   ],
+  admin: [{ label: "Users", href: "/dashboard/admin/users", icon: Users }],
 };
 
 export function DashboardSidebar() {
