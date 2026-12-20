@@ -17,14 +17,14 @@ export const getMe = async () => {
     headers: {
       cookie: `accessToken=${accessToken}`,
     },
-    cache: "force-cache",
+    cache: "no-store",
     next: {
-        revalidate: 60 * 60 * 24, // 1 day
-        tags: ["my-profile"]
-    }
+      revalidate: 60 * 60 * 24,
+      tags: ["my-profile"],
+    },
   });
 
   const result = await res.json();
- 
+
   return result;
 };

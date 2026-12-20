@@ -112,8 +112,9 @@ export function Navbar({ user }: NavbarProps) {
                     Profile
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <Link href={dashboardHref}>
-                      <LayoutDashboard aria-hidden="true" /> Dashboard
+                    <Link className="flex gap-2" href={dashboardHref}>
+                      <LayoutDashboard aria-hidden="true" />
+                      Dashboard
                     </Link>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>

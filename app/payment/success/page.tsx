@@ -18,13 +18,9 @@ export default function PaymentSuccessPage() {
           <CircleCheck className="mx-auto size-14 text-green-600" />
           <CardTitle className="text-2xl">Payment successful!</CardTitle>
           <CardDescription>
-            Your booking is now confirmed. The technician will see it as paid.
+            Your booking is now confirmed
           </CardDescription>
         </CardHeader>
-        <CardContent className="text-sm text-muted-foreground">
-          If the status still says &quot;Accepted&quot;, refresh your dashboard
-          in a few seconds.
-        </CardContent>
         <CardFooter className="justify-center gap-2">
           <Button asChild>
             <Link href="/dashboard/customer">Go to my bookings</Link>
