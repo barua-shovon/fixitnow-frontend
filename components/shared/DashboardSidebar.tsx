@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  CalendarCheck,
-  Clock,
-  LayoutDashboard,
-  Tags,
-  UserRound,
-  Users,
-} from "lucide-react";
+import { CalendarCheck, Clock, UserRound, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type NavItem = { label: string; href: string; icon: React.ElementType };
