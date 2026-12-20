@@ -27,9 +27,8 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
 const navItems = [
-  { label: "Home", href: "#overview" },
-  { label: "BOO", href: "#analytics" },
-  { label: "Customers", href: "#customers" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/service" },
   { label: "Settings", href: "#settings" },
 ];
 
