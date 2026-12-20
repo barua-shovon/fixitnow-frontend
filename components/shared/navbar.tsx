@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   CreditCard,
+  LayoutDashboard,
   LogIn,
   LogOut,
   Settings,
@@ -32,7 +33,14 @@ const navItems = [
   { label: "Settings", href: "#settings" },
 ];
 
+const dashboardByRole: Record<string, string> = {
+  CUSTOMER: "/dashboard/customer",
+  TECHNICIAN: "/dashboard/technician",
+  ADMIN: "/dashboard/admin",
+};
+
 export function Navbar({ user }: NavbarProps) {
+  const dashboardHref = dashboardByRole[user.data?.user?.role] ?? "/";
   const router = useRouter();
   const handleUserMenuAction = async (action: string) => {
     if (action === "logout") {
@@ -104,12 +112,9 @@ export function Navbar({ user }: NavbarProps) {
                     Profile
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <Settings aria-hidden="true" />
-                    Account settings
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <CreditCard aria-hidden="true" />
-                    Billing
+                    <Link href={dashboardHref}>
+                      <LayoutDashboard aria-hidden="true" /> Dashboard
+                    </Link>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
